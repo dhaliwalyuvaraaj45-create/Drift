@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -49,3 +49,13 @@ jobs:
           path: Drift.ipa
           archive: false
           retention-days: 90
+
+      - name: Publish Drift.ipa as the latest download
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest
+          name: Drift (latest build)
+          body: Latest Drift build. Install Drift.ipa with iloader, SideStore or AltStore.
+          target_commitish: ${{ github.sha }}
+          files: Drift.ipa
+          make_latest: true
